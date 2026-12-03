@@ -5,7 +5,7 @@
 
 中文 | [English](README.en.md)
 
-本仓库是 [wps365-open/cli](https://github.com/wps365-open/cli) 的个人 fork，新增可由 Magpie Library 导入的 WPS 365 skill 插件；CLI 发行包继续使用 WPS 官方版本。
+本仓库是 [wps365-open/cli](https://github.com/wps365-open/cli) 的个人 fork，新增可从 Magpie Plugins 安装或 Library 导入的 WPS 365 skill 插件；CLI 发行包继续使用 WPS 官方版本。
 
 WPS 365 官方 CLI 工具 — 面向开发者与 AI Agent 的命令行入口。覆盖日历、即时通讯、通讯录、邮箱、云文档、智能文档、智能表格、多维表、会议 9 大业务域，提供 120 条精装命令；未覆盖的接口（如电子表格等）通过 `api` 命令直接访问。
 
@@ -13,34 +13,44 @@ WPS 365 官方 CLI 工具 — 面向开发者与 AI Agent 的命令行入口。�
 
 ## Magpie Skill 插件
 
-插件名为 `wps365`，内含 `wps365-cli` skill，覆盖下方九个业务域。使用 Magpie 的 Library 插件导入命令：
+插件 `wps365` 支持 Magpie 的两个安装入口，提供相同的 WPS 365 操作指南。
+
+### 从 Plugins 安装
+
+在 Magpie 的 **Plugins → 添加插件** 中输入 `https://github.com/Foglotus/cli.git`，或运行：
+
+```bash
+magpie plugin add https://github.com/Foglotus/cli.git
+```
+
+安装后提供 `read_skill` 工具，Magpie 会为工具名加上插件前缀，并在 Library 的 MCP 列表中登记插件工具。Agent 用 `section=overview` 读取 skill，`section=setup` 读取安装与认证，`section=commands` 读取九个业务域的命令指南，再通过终端运行官方 CLI。可在 Library 中选择接收这些工具的 Agent。
+
+macOS 已安装 Magpie App，但终端找不到 `magpie` 时：
+
+```bash
+/Applications/magpie.app/Contents/MacOS/magpie plugin add https://github.com/Foglotus/cli.git
+```
+
+在 Plugins 中更新此插件即可获得新版工具和指南。v0.1.1 起提供此安装入口所需的 `package.json` 和模块入口；旧版通过此入口安装会提示没有可加载文件，需要更新。
+
+### 从 Library 导入原生 skill
+
+如果希望 Agent 通过自身的 skill 机制发现和读取指南，可在 **Library → Claude plugins** 导入仓库，或运行：
 
 ```bash
 magpie library plugin import Foglotus/cli
 ```
 
-默认分发给 Library 中的所有 Agent；只给指定 Agent 时可加 `agents=codex,claude`，仅保存供项目使用可加 `agents=none`。也可在 Magpie 的 **Library → Claude plugins** 中导入 `https://github.com/Foglotus/cli`。
+该入口将 `wps365-cli` skill 分发给 Library 中的 Agent；加 `agents=codex,claude` 可选择 Agent，加 `agents=none` 可仅保存供项目使用。更新时运行 `magpie library plugin update wps365`。本地开发可用 `magpie library plugin import . agents=none`；也可单独导入 `skills/wps365-cli`。
 
-macOS 已安装 Magpie App，但终端找不到 `magpie` 时：
+### 首次使用
 
-```bash
-/Applications/magpie.app/Contents/MacOS/magpie library plugin import Foglotus/cli
-```
-
-导入后重启接收 skill 的 Agent 会话。首次使用需要按 [skill 安装与认证指南](skills/wps365-cli/references/setup.md) 安装官方 CLI、绑定企业应用并登录；插件本身不安装二进制，也不包含凭证。之后可直接要求 Agent：“列出我明天的 WPS 日程”“查找 WPS 云盘中的项目文档”或“读取指定 WPS 多维表的结构”。
-
-更新插件：
-
-```bash
-magpie library plugin update wps365
-```
-
-本地开发可用 `magpie library plugin import . agents=none` 导入当前目录。插件采用 Magpie 支持的标准 `.claude-plugin/plugin.json` 与 `skills/<name>/SKILL.md` 结构；可单独从 `skills/wps365-cli` 导入 skill。
+安装后重启接收工具或 skill 的 Agent 会话。按 [安装与认证指南](skills/wps365-cli/references/setup.md) 安装官方 CLI、绑定企业应用并登录；插件本身不安装二进制，也不包含凭证。之后可要求 Agent：“列出我明天的 WPS 日程”“查找 WPS 云盘中的项目文档”或“读取指定 WPS 多维表的结构”。
 
 - [Skill 入口与执行规则](skills/wps365-cli/SKILL.md)
 - [各业务域命令与流程](skills/wps365-cli/references/commands.md)
+- [Magpie 插件官方说明](https://usemagpie.ai/docs/plugins)
 - [Magpie Library 官方说明](https://usemagpie.ai/docs/library)
-
 
 ## 为什么选 wps365-cli？
 

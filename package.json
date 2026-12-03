@@ -1,0 +1,34 @@
+{
+  "name": "wps365",
+  "version": "0.1.1",
+  "description": "WPS 365 CLI skills for Magpie plugins and Library",
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js"
+  },
+  "files": [
+    "index.js",
+    ".claude-plugin/",
+    "skills/",
+    "README.md",
+    "README.en.md"
+  ],
+  "scripts": {
+    "check": "node --check index.js"
+  },
+  "author": "Foglotus",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Foglotus/cli.git"
+  },
+  "keywords": ["magpie", "opencode-plugin", "skills", "wps365"],
+  "magpie": {
+    "name": "WPS 365 Skill",
+    "summary": {
+      "zh": "为 Agent 提供 WPS 365 CLI 操作、安装认证和九个业务域的 skill 指南。",
+      "en": "WPS 365 CLI skill instructions, setup and authentication, and workflows for nine business domains."
+    }
+  }
+}

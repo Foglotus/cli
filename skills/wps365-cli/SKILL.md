@@ -6,12 +6,14 @@ description: >-
 compatibility: Requires a shell, the official wps365-cli, network access to WPS 365, and an authorized enterprise application/account. Works through Magpie Library on macOS, Linux and Windows.
 metadata:
   author: Foglotus
-  version: "0.1.0"
+  version: "0.1.1"
 ---
 
 # WPS 365 CLI
 
-通过终端运行官方 `wps365-cli`，完成用户授权范围内的 WPS 365 企业协作任务。此 skill 由 Magpie Library 分发，不包含 CLI 二进制或登录凭证。个人版金山文档与 WPS 365 企业接口的账号、权限和资源不可混用。
+通过终端运行官方 `wps365-cli`，完成用户授权范围内的 WPS 365 企业协作任务。此 skill 可通过 Magpie Plugins 的 `read_skill` 工具读取，或由 Library 分发为原生 skill；不包含 CLI 二进制或登录凭证。个人版金山文档与 WPS 365 企业接口的账号、权限和资源不可混用。
+
+经工具读取时，下方相对链接指向插件内部文件；继续调用同一工具，传入 `section=setup` 读取安装与认证，`section=commands` 读取业务流程，`section=overview` 重新读取本指南。经 Library 导入时直接读取对应相对路径。
 
 ## 开始前
 
