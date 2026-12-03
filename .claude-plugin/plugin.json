@@ -1,0 +1,13 @@
+{
+  "name": "wps365",
+  "version": "0.1.0",
+  "description": "通过 WPS 365 官方 CLI 管理日历、消息、通讯录、邮件、云文档、智能文档、智能表格、多维表和会议的 Magpie skill 插件。",
+  "author": {
+    "name": "Foglotus",
+    "url": "https://github.com/Foglotus"
+  },
+  "homepage": "https://github.com/Foglotus/cli#magpie-skill-插件",
+  "repository": "https://github.com/Foglotus/cli",
+  "license": "MIT",
+  "keywords": ["magpie", "skills", "wps365", "cli", "productivity"]
+}

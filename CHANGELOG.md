@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Magpie Library skill plugin `wps365` v0.1.0: `wps365-cli` skill with installation, authentication and workflows for all nine business domains; import with `magpie library plugin import Foglotus/cli`.
+
 ## [0.3.6] - 2026-09-17
 
 ### Added

@@ -5,9 +5,42 @@
 
 [中文](README.md) | English
 
+This is a personal fork of [wps365-open/cli](https://github.com/wps365-open/cli), adding a WPS 365 skill plugin for Magpie Library. CLI binaries continue to come from the official WPS releases.
+
 The official WPS 365 CLI tool — a command-line gateway for developers and AI Agents. Covers 9 business domains including Calendar, Messenger, Contacts, Mail, Drive, Airpage, Airsheet, DbSheet, and Meetings, with 120 curated commands; uncovered endpoints (e.g. Sheets) are accessible via `api` commands.
 
-[Install](#installation--quick-start) · [Commands](#dual-track-command-system) · [Auth](#authentication) · [Advanced](#advanced-usage) · [Security](#credentials--security) · [Development](#development) · [Contributing](#contributing)
+[Magpie plugin](#magpie-skill-plugin) · [Install](#installation--quick-start) · [Commands](#dual-track-command-system) · [Auth](#authentication) · [Advanced](#advanced-usage) · [Security](#credentials--security) · [Development](#development) · [Contributing](#contributing)
+
+## Magpie Skill Plugin
+
+The `wps365` plugin provides the `wps365-cli` skill for all nine business domains below. Import it through Magpie Library:
+
+```bash
+magpie library plugin import Foglotus/cli
+```
+
+By default, Magpie gives it to every agent in the Library. Append `agents=codex,claude` to select agents, or `agents=none` to keep it for projects. You can also import `https://github.com/Foglotus/cli` from **Library → Claude plugins**.
+
+On macOS, if the app is installed but `magpie` is not on your PATH:
+
+```bash
+/Applications/magpie.app/Contents/MacOS/magpie library plugin import Foglotus/cli
+```
+
+Restart the receiving agent session after import. Follow the [skill setup guide](skills/wps365-cli/references/setup.md) to install the official CLI, bind your enterprise application and sign in. The plugin does not install binaries or include credentials. Then ask your agent to list tomorrow's WPS events, find project files in WPS Drive, or inspect a DbSheet schema.
+
+Update the plugin with:
+
+```bash
+magpie library plugin update wps365
+```
+
+For local development, run `magpie library plugin import . agents=none`. The plugin uses Magpie's supported `.claude-plugin/plugin.json` and `skills/<name>/SKILL.md` layout. The skill can also be imported directly from `skills/wps365-cli`.
+
+- [Skill instructions](skills/wps365-cli/SKILL.md)
+- [Business commands and workflows](skills/wps365-cli/references/commands.md)
+- [Official Magpie Library documentation](https://usemagpie.ai/docs/library)
+
 
 ## Why wps365-cli?
 
